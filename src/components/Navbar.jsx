@@ -61,7 +61,7 @@ const Navbar = ({ userRole, setUserRole }) => {
           minWidth: 0,
           background: "transparent",
           border: "none",
-          color: "rgba(255, 255, 255, 0.85)",
+          color: "#475569",
           fontWeight: 500,
         }}
         className="app-nav-menu"
@@ -77,13 +77,13 @@ const Navbar = ({ userRole, setUserRole }) => {
           top: 0,
           zIndex: 1000,
           width: "100%",
-          minHeight: 56,
+          minHeight: 64,
           display: "flex",
           alignItems: "center",
           padding: "0 32px",
-          background: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)",
-          boxShadow: "0 4px 20px rgba(0, 0, 0, 0.15)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+          background: "#ffffff",
+          boxShadow: "0 1px 2px rgba(0, 0, 0, 0.05)",
+          borderBottom: "1px solid #f1f5f9",
         }}
         className="app-navbar-header"
       >
@@ -92,10 +92,11 @@ const Navbar = ({ userRole, setUserRole }) => {
           style={{
             display: "flex",
             alignItems: "center",
-            marginRight: 32,
-            color: "#fff",
-            fontSize: 18,
+            marginRight: 40,
+            color: "#0f172a",
+            fontSize: 20,
             fontWeight: 700,
+            fontFamily: "'Outfit', sans-serif",
             letterSpacing: "-0.02em",
             textDecoration: "none",
             whiteSpace: "nowrap",
@@ -114,23 +115,22 @@ const Navbar = ({ userRole, setUserRole }) => {
             type="text"
             icon={<MenuOutlined />}
             onClick={() => setMobileMenuOpen(true)}
-            style={{ color: "#fff", fontSize: 20 }}
+            style={{ color: "#0f172a", fontSize: 20 }}
             aria-label="Open menu"
           />
         </div>
       </Header>
 
       <Drawer
-        title="MutualFund IQ"
+        title={<span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700, color: "#0f172a" }}>MutualFund IQ</span>}
         placement="right"
         onClose={() => setMobileMenuOpen(false)}
         open={mobileMenuOpen}
         styles={{
           body: { padding: 0 },
           header: {
-            background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
-            color: "#fff",
-            borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+            background: "#ffffff",
+            borderBottom: "1px solid #f1f5f9",
           },
         }}
       >
@@ -148,7 +148,7 @@ const Navbar = ({ userRole, setUserRole }) => {
           width: 100% !important;
         }
         .app-navbar-header .app-navbar-logo:hover {
-          color: rgba(255, 255, 255, 0.9);
+          color: #2563eb;
         }
         .app-nav-menu-wrap {
           display: flex;
@@ -162,31 +162,32 @@ const Navbar = ({ userRole, setUserRole }) => {
         }
         .app-nav-menu.ant-menu-horizontal > .ant-menu-item,
         .app-nav-menu.ant-menu-horizontal > .ant-menu-submenu {
-          color: rgba(255, 255, 255, 0.75);
+          color: #64748b;
           margin: 0 4px;
-          border-radius: 8px;
+          border-radius: 6px;
           transition: all 0.2s ease;
         }
         .app-nav-menu.ant-menu-horizontal > .ant-menu-item:hover,
         .app-nav-menu.ant-menu-horizontal > .ant-menu-submenu:hover {
-          color: #fff;
-          background: rgba(255, 255, 255, 0.08) !important;
+          color: #0f172a;
+          background: #f8fafc !important;
         }
         .app-nav-menu.ant-menu-horizontal > .ant-menu-item-selected {
-          color: #fff;
-          background: rgba(255, 255, 255, 0.12) !important;
+          color: #2563eb;
+          background: #eff6ff !important;
+          font-weight: 600;
         }
         .app-nav-menu.ant-menu-horizontal .ant-menu-item a {
           color: inherit;
         }
         .app-nav-menu.ant-menu-horizontal .ant-menu-item-selected a {
-          color: #fff;
+          color: #2563eb;
         }
         .app-nav-menu.ant-menu-horizontal > .ant-menu-item:last-child {
           margin-left: auto;
         }
         @media (max-width: 768px) {
-          .app-navbar-header { padding: 0 16px !important; min-height: 52px; }
+          .app-navbar-header { padding: 0 16px !important; min-height: 60px; }
           .app-nav-desktop { display: none !important; }
           .app-nav-mobile { display: flex !important; align-items: center; }
         }
