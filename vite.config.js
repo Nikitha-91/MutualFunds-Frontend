@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  
   server: {
     port: 3000,
     proxy: {
@@ -10,8 +11,13 @@ export default defineConfig({
         target: 'http://localhost:8080',
         changeOrigin: true,
         secure: false,
-        rewrite: (path) => path   // keep /api prefix as-is
+        rewrite: (path) => path
       }
     }
+  },
+
+  // 👇 ADD THIS PART
+  preview: {
+    allowedHosts: true
   }
 })
