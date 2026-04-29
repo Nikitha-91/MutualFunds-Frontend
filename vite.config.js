@@ -3,7 +3,9 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  
+
+  base: '/',   // important for deployment
+
   server: {
     port: 3000,
     proxy: {
@@ -16,8 +18,9 @@ export default defineConfig({
     }
   },
 
-  // 👇 ADD THIS PART
   preview: {
-    allowedHosts: true
+    host: '0.0.0.0',   // allow external access
+    port: 10000,       // Render compatible
+    allowedHosts: true // fix blocked host error
   }
 })
